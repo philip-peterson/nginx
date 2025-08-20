@@ -9,6 +9,12 @@
 #include <ngx_core.h>
 
 
+/*
+ * System page size, set during initialization:
+ * - Unix: getpagesize() system call
+ * - Windows: GetSystemInfo()->dwPageSize
+ * Typically 4096 bytes on most systems.
+ */
 ngx_uint_t  ngx_pagesize;
 ngx_uint_t  ngx_pagesize_shift;
 ngx_uint_t  ngx_cacheline_size;

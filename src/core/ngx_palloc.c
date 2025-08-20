@@ -119,6 +119,12 @@ ngx_reset_pool(ngx_pool_t *pool)
 }
 
 
+/*
+ * Allocates size bytes from pool with proper alignment.
+ * For small allocations (<= pool->max), uses the current pool block.
+ * For large allocations, allocates separately and tracks in large list.
+ * Returns NULL on failure.
+ */
 void *
 ngx_palloc(ngx_pool_t *pool, size_t size)
 {

@@ -5,6 +5,23 @@
  */
 
 
+/*
+ * Memory pool allocation system.
+ *
+ * Nginx uses memory pools to manage dynamic memory allocation efficiently.
+ * Memory pools provide:
+ *   - Fast allocation without system calls
+ *   - Automatic cleanup when pool is destroyed
+ *   - Prevention of memory fragmentation
+ *   - Predictable memory usage patterns
+ *
+ * Each pool is organized as a chain of memory blocks. Small allocations
+ * (<= max) are served from the current block, while large allocations
+ * are handled separately and tracked in the large list.
+ *
+ * Memory allocated from pools is automatically freed when the pool is
+ * destroyed, eliminating the need for manual memory management.
+ */
 #ifndef _NGX_PALLOC_H_INCLUDED_
 #define _NGX_PALLOC_H_INCLUDED_
 
@@ -78,6 +95,11 @@ void ngx_reset_pool(ngx_pool_t *pool);
 
 void *ngx_palloc(ngx_pool_t *pool, size_t size);
 void *ngx_pnalloc(ngx_pool_t *pool, size_t size);
+
+/*
+ * Allocates size bytes from pool and initializes the memory to zero.
+ * Similar to calloc() but uses nginx memory pool.
+ */
 void *ngx_pcalloc(ngx_pool_t *pool, size_t size);
 void *ngx_pmemalign(ngx_pool_t *pool, size_t size, size_t alignment);
 ngx_int_t ngx_pfree(ngx_pool_t *pool, void *p);
